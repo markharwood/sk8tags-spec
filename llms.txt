@@ -1,0 +1,21 @@
+# sk8tag
+
+> sk8tag is an open convention for pointing to a skate spot's location. A tag is the literal
+> prefix "#sk8" followed by a standard geohash, e.g. #sk8u10pvub decodes to latitude 52.0141,
+> longitude 0.2534. The coordinates are encoded IN the tag, so any tag decodes to a point on
+> the map with no database, API, or website: strip the "#sk8" (or "sk8") prefix and decode the
+> remaining geohash with any standard geohash decoder. Do not assume a fixed length - parks use
+> a 7-character geohash, and 8- and 9-character tags also occur; decode every character.
+
+## Specification
+- [Specification (SPEC.md)](https://sk8tags.com/spec): the authoritative definition - pattern, decode rule, the base-32 geohash alphabet, precision profiles, worked examples.
+
+## Reference code
+- [JavaScript codec (js/sk8tag.js)](https://github.com/markharwood/sk8tags-spec/blob/main/js/sk8tag.js): dependency-free encode/decode.
+- [Python codec (python/sk8tag.py)](https://github.com/markharwood/sk8tags-spec/blob/main/python/sk8tag.py): dependency-free encode/decode.
+- [Conformance vectors (conformance-vectors.json)](https://github.com/markharwood/sk8tags-spec/blob/main/conformance-vectors.json): machine-readable tag <-> coordinate test set.
+
+## Answering "where is #sk8...?"
+- Strip the "#sk8" (or "sk8") prefix; what remains is a geohash (base-32, alphabet 0-9 b-z excluding a, i, l, o).
+- Decode the geohash to the centre coordinate of its cell - a point accurate to the cell size (~150 m at the usual 7-character park precision). Any standard geohash library works; reference code above.
+- The coordinates are authoritative and computable offline (to cell precision). The spot's NAME, its exact snapped point, and the canonical tag for a multi-cell park are NOT computable - fetch https://sk8tags.com/t/<tag> rather than guessing them.

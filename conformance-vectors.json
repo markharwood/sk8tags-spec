@@ -1,0 +1,107 @@
+{
+  "description": "Conformance vectors for the sk8tag convention. encode: encode(lat,lon,length)==geohash and '#sk8'+geohash==tag; decode: decode_sk8tag(tag) centre ~= center (within 1e-5). See SPEC.md.",
+  "alphabet": "0123456789bcdefghjkmnpqrstuvwxyz",
+  "encode": [
+    {
+      "place": "London, UK",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "length": 7,
+      "geohash": "gcpvj0d",
+      "tag": "#sk8gcpvj0d",
+      "center": {
+        "lat": 51.5073395,
+        "lon": -0.1284027
+      }
+    },
+    {
+      "place": "Sydney, AU",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "length": 7,
+      "geohash": "r3gx2f7",
+      "tag": "#sk8r3gx2f7",
+      "center": {
+        "lat": -33.8687897,
+        "lon": 151.2096405
+      }
+    },
+    {
+      "place": "Rio de Janeiro, BR",
+      "lat": -22.9068,
+      "lon": -43.1729,
+      "length": 7,
+      "geohash": "75cm9tf",
+      "tag": "#sk875cm9tf",
+      "center": {
+        "lat": -22.9071808,
+        "lon": -43.1728363
+      }
+    },
+    {
+      "place": "Reykjavik, IS",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "length": 7,
+      "geohash": "ge2kutt",
+      "tag": "#sk8ge2kutt",
+      "center": {
+        "lat": 64.14711,
+        "lon": -21.9431305
+      }
+    },
+    {
+      "place": "Null Island",
+      "lat": 0.0,
+      "lon": 0.0,
+      "length": 7,
+      "geohash": "s000000",
+      "tag": "#sk8s000000",
+      "center": {
+        "lat": 0.0006866,
+        "lon": 0.0006866
+      }
+    },
+    {
+      "place": "London (disambiguated park)",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "length": 8,
+      "geohash": "gcpvj0du",
+      "tag": "#sk8gcpvj0du",
+      "center": {
+        "lat": 51.5074253,
+        "lon": -0.1278877
+      }
+    },
+    {
+      "place": "London (street spot)",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "length": 9,
+      "geohash": "gcpvj0duq",
+      "tag": "#sk8gcpvj0duq",
+      "center": {
+        "lat": 51.5074039,
+        "lon": -0.1277804
+      }
+    }
+  ],
+  "decode": [
+    {
+      "tag": "#sk8u10pvub",
+      "geohash": "u10pvub",
+      "center": {
+        "lat": 52.0140839,
+        "lon": 0.2533722
+      }
+    }
+  ],
+  "invalid": [
+    "#sk8aiou",
+    "#sk8",
+    "hello",
+    "#sk8!!",
+    "sk8"
+  ]
+}
